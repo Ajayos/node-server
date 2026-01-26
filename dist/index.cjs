@@ -200,7 +200,7 @@ var SERVER = class {
    * 4. Listens on the specified port.
    * * @throws {Error} If HTTPS is enabled but SSL options are missing.
    */
-  start() {
+  start(callback) {
     this.applyBuiltins();
     for (const plugin of this.plugins) {
       plugin.setup(this.app);
@@ -216,6 +216,7 @@ var SERVER = class {
     }
     this.server.listen(this.port, this.onServerStart);
     this.server.on("error", this.onServerError);
+    callback?.();
   }
   /**
    * Closes the server and exits the process.

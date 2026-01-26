@@ -128,7 +128,7 @@ export class SERVER {
    * 4. Listens on the specified port.
    * * @throws {Error} If HTTPS is enabled but SSL options are missing.
    */
-  public start() {
+  public start(callback?: Function) {
     // 1️⃣ apply built-in middleware from config
     this.applyBuiltins();
 
@@ -153,6 +153,7 @@ export class SERVER {
     this.server.listen(this.port, this.onServerStart);
 
     this.server.on("error", this.onServerError);
+    callback?.();
   }
 
   /**

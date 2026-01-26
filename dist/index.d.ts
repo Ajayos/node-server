@@ -130,7 +130,7 @@ declare class SERVER {
      * 4. Listens on the specified port.
      * * @throws {Error} If HTTPS is enabled but SSL options are missing.
      */
-    start(): void;
+    start(callback?: Function): void;
     /**
      * Closes the server and exits the process.
      */
