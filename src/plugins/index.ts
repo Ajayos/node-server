@@ -18,3 +18,4 @@ export * from "./jsonError";
 export * from "./rateLimit";
 export * from "./bodyParser";
 export * from "./compression";
+export * from "./cookieParser";

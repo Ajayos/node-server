@@ -1,4 +1,7 @@
 import { Application, RequestHandler } from 'express';
+import * as express from 'express';
+export { express };
+export { Application, Router } from 'express';
 import * as http from 'http';
 import { ServerOptions } from 'http';
 import * as https from 'https';
@@ -9,6 +12,7 @@ import { TimeoutOptions } from 'connect-timeout';
 import { Options } from 'express-rate-limit';
 import { OptionsJson } from 'body-parser';
 import { CompressionOptions } from 'compression';
+import { CookieParseOptions } from 'cookie-parser';
 
 /**
  * Plugin interface for extending server functionality.
@@ -76,6 +80,17 @@ type ServerCallback = () => void;
 type BuiltinPluginFactory = (options?: any) => ServerPlugin;
 /** Type for JSON error handler configuration */
 type JsonErrorHandler = object | ((error: SyntaxError, req: any, res: any) => void);
+/**
+ * Options for the router plugin.
+ * - prefix: Optional string to prefix all routes.
+ * - extensions: Array of file extensions to consider as route files.
+ * - verbose: Boolean flag to enable verbose logging.
+ */
+interface RouterPluginOptions {
+    prefix?: string;
+    extensions?: string[];
+    verbose?: boolean;
+}
 
 /**
  * A robust wrapper class for an Express application.
@@ -282,4 +297,12 @@ declare const bodyParser: (options?: OptionsJson | undefined) => ServerPlugin;
  */
 declare const compression: (options?: CompressionOptions) => ServerPlugin;
 
-export { type BuiltinPluginFactory, type HTTPSOptions, type JsonErrorHandler, type Middleware, SERVER, type ServerCallback, type ServerConfig, type ServerPlugin, bodyParser, compression, cors, SERVER as default, helmet, jsonError, morgan, rateLimit, staticPlugin as static, timeout };
+/**
+ * Cookie Parser middleware plugin
+ * @param secret - Optional secret for signed cookies
+ * @param options - Cookie parser options
+ * @returns ServerPlugin
+ */
+declare const cookieParser: (secret?: string | string[] | undefined, options?: CookieParseOptions | undefined) => ServerPlugin;
+
+export { type BuiltinPluginFactory, type HTTPSOptions, type JsonErrorHandler, type Middleware, type RouterPluginOptions, SERVER, type ServerCallback, type ServerConfig, type ServerPlugin, bodyParser, compression, cookieParser, cors, SERVER as default, helmet, jsonError, morgan, rateLimit, staticPlugin as static, timeout };

@@ -11,18 +11,18 @@
 
 `@ajayos/server` is a **thin, powerful wrapper around Express** that helps you:
 
-* Start HTTP or HTTPS servers easily
-* Enable common middleware using **simple config flags**
-* Extend behavior using a **plugin system**
-* Use flexible constructors (`port`, `config`, callbacks)
-* Keep server bootstrap code clean and readable
+- Start HTTP or HTTPS servers easily
+- Enable common middleware using **simple config flags**
+- Extend behavior using a **plugin system**
+- Use flexible constructors (`port`, `config`, callbacks)
+- Keep server bootstrap code clean and readable
 
 Designed to be:
 
-* ✅ Simple by default
-* 🔌 Plugin-driven when needed
-* 🧠 TypeScript-first
-* 🚀 Production-ready
+- ✅ Simple by default
+- 🔌 Plugin-driven when needed
+- 🧠 TypeScript-first
+- 🚀 Production-ready
 
 ---
 
@@ -107,8 +107,8 @@ new SERVER({
   port: 8443,
   https: {
     key: fs.readFileSync("./key.pem"),
-    cert: fs.readFileSync("./cert.pem")
-  }
+    cert: fs.readFileSync("./cert.pem"),
+  },
 }).start();
 ```
 
@@ -130,7 +130,7 @@ new SERVER({
   bodyParser: true,
   compression: true,
   morgan: "dev",
-  static: "public"
+  static: "public",
 }).start();
 ```
 
@@ -145,11 +145,7 @@ import { cors, bodyParser, static as serveStatic } from "@ajayos/server";
 
 new SERVER({
   port: 3000,
-  plugins: [
-    cors({ origin: "*" }),
-    bodyParser(),
-    serveStatic("public")
-  ]
+  plugins: [cors({ origin: "*" }), bodyParser(), serveStatic("public")],
 }).start();
 ```
 
@@ -207,7 +203,7 @@ or via config:
 
 ```ts
 new SERVER({
-  cors: { origin: "*" }
+  cors: { origin: "*" },
 });
 ```
 
@@ -236,7 +232,7 @@ serveStatic("public");
 ```ts
 rateLimit({
   windowMs: 60_000,
-  max: 100
+  max: 100,
 });
 ```
 
@@ -254,7 +250,7 @@ or with callback:
 jsonError((err, req, res) => {
   res.status(400).json({
     message: err.message,
-    path: req.path
+    path: req.path,
   });
 });
 ```
@@ -283,7 +279,7 @@ app.all("/health", handler);
 ### Server Events
 
 ```ts
-app.on("error", err => {});
+app.on("error", (err) => {});
 app.once("close", () => {});
 app.off("error", handler);
 ```
@@ -318,10 +314,10 @@ app.close();
 
 ## 🧪 TypeScript Support
 
-* Written in TypeScript
-* Ships `.d.ts` files
-* Fully typed plugin system
-* Works with ESM and CommonJS
+- Written in TypeScript
+- Ships `.d.ts` files
+- Fully typed plugin system
+- Works with ESM and CommonJS
 
 ---
 

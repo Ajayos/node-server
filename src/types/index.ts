@@ -79,3 +79,15 @@ export type BuiltinPluginFactory = (options?: any) => ServerPlugin;
 export type JsonErrorHandler =
   | object
   | ((error: SyntaxError, req: any, res: any) => void);
+
+/**
+ * Options for the router plugin.
+ * - prefix: Optional string to prefix all routes.
+ * - extensions: Array of file extensions to consider as route files.
+ * - verbose: Boolean flag to enable verbose logging.
+ */
+export interface RouterPluginOptions {
+  prefix?: string;
+  extensions?: string[];
+  verbose?: boolean;
+}

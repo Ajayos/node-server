@@ -30,11 +30,15 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 // src/index.ts
 var index_exports = {};
 __export(index_exports, {
+  Application: () => import_express3.Application,
+  Router: () => import_express3.Router,
   SERVER: () => SERVER,
   bodyParser: () => bodyParser,
   compression: () => compression,
+  cookieParser: () => cookieParser,
   cors: () => cors,
   default: () => SERVER,
+  express: () => express3,
   helmet: () => helmet,
   jsonError: () => jsonError,
   morgan: () => morgan,
@@ -121,6 +125,15 @@ var import_compression = __toESM(require("compression"), 1);
 var compression = (options) => ({
   name: "compression",
   setup: (app) => app.use((0, import_compression.default)(options))
+});
+
+// src/plugins/cookieParser.ts
+var import_cookie_parser = __toESM(require("cookie-parser"), 1);
+var cookieParser = (secret, options) => ({
+  name: "cookieParser",
+  async setup(app) {
+    app.use((0, import_cookie_parser.default)(secret, options));
+  }
 });
 
 // src/server.ts
@@ -359,12 +372,20 @@ var SERVER = class {
     this.app.once(event, listener);
   }
 };
+
+// src/ext.ts
+var import_express3 = require("express");
+var express3 = __toESM(require("express"), 1);
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
+  Application,
+  Router,
   SERVER,
   bodyParser,
   compression,
+  cookieParser,
   cors,
+  express,
   helmet,
   jsonError,
   morgan,

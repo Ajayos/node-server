@@ -77,6 +77,15 @@ var compression = (options) => ({
   setup: (app) => app.use(compressionObject(options))
 });
 
+// src/plugins/cookieParser.ts
+import cookieParserObject from "cookie-parser";
+var cookieParser = (secret, options) => ({
+  name: "cookieParser",
+  async setup(app) {
+    app.use(cookieParserObject(secret, options));
+  }
+});
+
 // src/server.ts
 var BUILTIN_PLUGINS = {
   cors,
@@ -313,12 +322,20 @@ var SERVER = class {
     this.app.once(event, listener);
   }
 };
+
+// src/ext.ts
+import { Router, Application as Application2 } from "express";
+import * as express3 from "express";
 export {
+  Application2 as Application,
+  Router,
   SERVER,
   bodyParser,
   compression,
+  cookieParser,
   cors,
   SERVER as default,
+  express3 as express,
   helmet,
   jsonError,
   morgan,
